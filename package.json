@@ -1,0 +1,27 @@
+{
+  "name": "techshop-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plateforme e-commerce fullstack (React + Node.js + MongoDB + Stripe)",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "start": "npm run start -w backend",
+    "build": "npm run build -w frontend",
+    "seed": "npm run seed -w backend",
+    "test": "npm run test -w backend && npm run test -w frontend",
+    "test:backend": "npm run test -w backend",
+    "test:frontend": "npm run test -w frontend",
+    "stripe:listen": "stripe listen --forward-to localhost:5050/api/payments/webhook"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@^4.27.0"
+  }
+}

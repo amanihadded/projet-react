@@ -1,0 +1,28 @@
+# Blueprint Render pour l'API (les secrets se renseignent dans le dashboard)
+services:
+  - type: web
+    name: techleaf-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install --omit=dev
+    startCommand: node src/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: CURRENCY
+        value: tnd
+      - key: STRIPE_CURRENCY
+        value: eur
+      - key: TND_TO_STRIPE_RATE
+        value: "0.29"
